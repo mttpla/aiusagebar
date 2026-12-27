@@ -103,3 +103,10 @@ First Keychain read triggers a macOS dialog (item belongs to Claude Code app) â€
 ### Event loop pattern
 
 `ControlFlow::Wait` (not `Poll`) for ~0% idle CPU. Background polling uses `ControlFlow::WaitUntil` once Step 6 is implemented. Global poll interval â‰¥ 180s (Claude's floor); each provider caches its own last state.
+
+## Personal conventions
+
+- **No AI attribution.** Never add a `Co-Authored-By:` trailer or any other AI attribution line to commit messages or PR descriptions.
+- **Commit and push only on explicit approval.** Show the files and the proposed message, then wait. Every push needs its own approval; an earlier one does not carry over.
+- **English in repository files**: code, comments, docs and commit messages. Chat replies stay in Italian.
+- **Rust CLI tools.** HTTP with `xh`, never `curl`. It uses HTTPie syntax, so do not paste curl flags: `xh -b URL` (body only), `xh POST URL a:=1` (JSON), `xh URL Authorization:"Bearer T"`, `xh -F URL` (follow redirects), `xh -d URL` (download). Pass `-I` when stdin is not a TTY, or xh sends a POST. Search with `rg`, never `grep` (`-u`/`-uu` to include ignored files). Fall back to `curl` only for what `xh` cannot do, and say so.
